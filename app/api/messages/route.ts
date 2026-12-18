@@ -9,15 +9,20 @@ export async function GET(req: Request) {
 
     const { searchParams } = new URL(req.url)
     const channelId = searchParams.get('channelId')
+    const limit = parseInt(searchParams.get('limit') || '50', 10)
+    const cursor = searchParams.get('cursor')
+
     if (!channelId) return NextResponse.json({ error: 'Missing channelId' }, { status: 400 })
 
     const messages = await db.message.findMany({
       where: { channelId },
+      take: limit,
+      ...(cursor ? { skip: 1, cursor: { id: cursor } } : {}),
       include: { user: true },
-      orderBy: { createdAt: 'asc' }
+      orderBy: { createdAt: 'desc' }
     })
 
-    return NextResponse.json({ messages })
+    return NextResponse.json({ messages: messages.reverse() })
   } catch (error) {
     console.error(error)
     return NextResponse.json({ error: 'Internal server error' }, { status: 500 })
