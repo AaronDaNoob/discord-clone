@@ -23,4 +23,4 @@
 
 ## Phase 6: Enterprise Analytics & Audit Logging Objectives
 - [x] Create audit log schema and logging middleware
-- [ ] Build analytics metrics endpoint for server activity
+- [x] Build analytics metrics endpoint for server activity
