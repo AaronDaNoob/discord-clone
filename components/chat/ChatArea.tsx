@@ -1,7 +1,7 @@
 'use client'
 
 import React, { useState, useEffect, useRef } from 'react'
-import { Hash, Plus, Send, Smile, Paperclip, Users, Menu } from 'lucide-react'
+import { Hash, Plus, Send, Users, Menu } from 'lucide-react'
 
 interface Message {
   id: string

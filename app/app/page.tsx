@@ -9,13 +9,54 @@ import { MembersSidebar } from '@/components/sidebar/MembersSidebar'
 import { CreateServerModal } from '@/components/modals/CreateServerModal'
 import { CreateChannelModal } from '@/components/modals/CreateChannelModal'
 
+interface User {
+  id: string
+  username: string
+  email: string
+  displayName?: string | null
+  avatarUrl?: string | null
+  status: string
+}
+
+interface Channel {
+  id: string
+  name: string
+  type: string
+  topic?: string | null
+}
+
+interface Member {
+  id: string
+  userId: string
+  role: string
+  user: User
+}
+
+interface Server {
+  id: string
+  name: string
+  iconUrl?: string | null
+  channels: Channel[]
+  members: Member[]
+}
+
+interface Message {
+  id: string
+  content: string
+  createdAt: string
+  user: {
+    username: string
+    avatarUrl?: string | null
+  }
+}
+
 export default function AppPage() {
-  const [currentUser, setCurrentUser] = useState<any>(null)
-  const [servers, setServers] = useState<any[]>([])
+  const [currentUser, setCurrentUser] = useState<User | null>(null)
+  const [servers, setServers] = useState<Server[]>([])
   const [activeServerId, setActiveServerId] = useState<string | null>(null)
   const [isDirectMessagesActive, setIsDirectMessagesActive] = useState(false)
   const [activeChannelId, setActiveChannelId] = useState<string | null>(null)
-  const [messages, setMessages] = useState<any[]>([])
+  const [messages, setMessages] = useState<Message[]>([])
   const [isCreateServerOpen, setIsCreateServerOpen] = useState(false)
   const [isCreateChannelOpen, setIsCreateChannelOpen] = useState(false)
   const [showChannelsMobile, setShowChannelsMobile] = useState(true)
@@ -66,7 +107,7 @@ export default function AppPage() {
 
   const activeServer = servers.find(s => s.id === activeServerId) || null
   const activeChannels = activeServer ? activeServer.channels : []
-  const activeChannel = activeChannels.find((c: any) => c.id === activeChannelId) || null
+  const activeChannel = activeChannels.find((c: Channel) => c.id === activeChannelId) || null
   const activeMembers = activeServer ? activeServer.members : []
 
   const handleSendMessage = async (content: string) => {
@@ -126,7 +167,7 @@ export default function AppPage() {
     })
     const data = await res.json()
     if (data.user) {
-      setCurrentUser((prev: any) => ({ ...prev, status: data.user.status }))
+      setCurrentUser((prev: User | null) => prev ? { ...prev, status: data.user.status } : null)
     }
   }
 

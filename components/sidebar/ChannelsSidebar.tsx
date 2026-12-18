@@ -1,7 +1,7 @@
 'use client'
 
 import React, { useState } from 'react'
-import { Hash, Volume2, ChevronDown, Plus, Settings, Mic, MicOff, Headphones, User as UserIcon } from 'lucide-react'
+import { Hash, Volume2, ChevronDown, Plus, Settings, Mic, MicOff, Headphones } from 'lucide-react'
 
 interface Channel {
   id: string

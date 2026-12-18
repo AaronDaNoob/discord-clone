@@ -1,7 +1,7 @@
 'use client'
 
 import React from 'react'
-import { Hash, Plus, Compass } from 'lucide-react'
+import { Plus } from 'lucide-react'
 
 interface Server {
   id: string
