@@ -18,7 +18,9 @@
 - [x] Distributed Redis caching layer for WebSocket message broadcasting
 - [x] Automated CI/CD GitHub Actions workflow for testing and container publishing
 - [x] Real-time WebSocket typing indicators broadcast
-
-## Phase 5: Advanced Real-Time Analytics & Security Objectives
 - [x] Implement presence heartbeat tracking endpoint
 - [x] Add rate limiting middleware in Axum backend
+
+## Phase 6: Enterprise Analytics & Audit Logging Objectives
+- [ ] Create audit log schema and logging middleware
+- [ ] Build analytics metrics endpoint for server activity
