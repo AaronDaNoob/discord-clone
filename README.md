@@ -1,4 +1,4 @@
-# Discord Clone - Phase 1 & Phase 2
+# Discord Clone - Phase 1, Phase 2 & Phase 3 (Complete)
 
 Full-stack Discord clone built with Next.js (App Router), TypeScript, Tailwind CSS, and Prisma (SQLite).
 
