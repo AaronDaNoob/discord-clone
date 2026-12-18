@@ -20,7 +20,9 @@
 - [x] Real-time WebSocket typing indicators broadcast
 - [x] Implement presence heartbeat tracking endpoint
 - [x] Add rate limiting middleware in Axum backend
-
-## Phase 6: Enterprise Analytics & Audit Logging Objectives
 - [x] Create audit log schema and logging middleware
 - [x] Build analytics metrics endpoint for server activity
+
+## Phase 7: Next-Gen AI Bot Integration & Semantic Search
+- [ ] AI Assistant bot integration plugin in Axum backend
+- [ ] Full-text semantic search vector extension for message history
