@@ -10,8 +10,8 @@
 
 ## Phase 2: Advanced Features & Refinement (Current Cycle)
 - [x] User profile management (avatar uploads, status updates)
-- [ ] Role-based server permissions (Owner, Admin, Member)
-- [ ] Direct messaging (DM) channels between users
+- [x] Role-based server permissions (Owner, Admin, Member)
+- [x] Direct messaging (DM) channels between users
 - [x] Message editing and deletion via REST & WebSocket events
 
 ## Phase 3: Scaling, Polish & Deployment

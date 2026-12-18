@@ -10,7 +10,7 @@ Full-stack Discord clone built with Next.js (App Router), TypeScript, Tailwind C
 - **Responsive 4-Column App Shell**: Servers sidebar, Channels sidebar, Main chat area, and Member/Info sidebar with mobile/tablet drawers.
 - **Phase 2 - Advanced Server & Chat Features**:
   - Server invite codes & joining via invite links.
-  - Role management (Administrator / Member permissions).
+   - Role management (Administrator / Member permissions) and direct messaging API routes.
   - Rich text chat with message history, file attachments support, editing, and deletion.
   - Voice channel categories and connected participant state simulation.
 
