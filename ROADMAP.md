@@ -9,7 +9,7 @@
 - [x] Responsive dark-mode web frontend (Discord-like UI)
 
 ## Phase 2: Advanced Features & Refinement (Current Cycle)
-- [ ] User profile management (avatar uploads, status updates)
+- [x] User profile management (avatar uploads, status updates)
 - [ ] Role-based server permissions (Owner, Admin, Member)
 - [ ] Direct messaging (DM) channels between users
 - [ ] Message editing and deletion via REST & WebSocket events
