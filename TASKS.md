@@ -21,4 +21,4 @@
 
 ## Phase 5: Advanced Real-Time Analytics & Security Objectives
 - [x] Implement presence heartbeat tracking endpoint
-- [ ] Add rate limiting middleware in Axum backend
+- [x] Add rate limiting middleware in Axum backend
