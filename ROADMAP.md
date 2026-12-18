@@ -36,3 +36,7 @@
 ## Phase 7: Next-Gen AI Bot Integration & Semantic Search (In Progress)
 - [ ] AI Assistant bot integration plugin in Axum backend
 - [ ] Full-text semantic search vector extension for message history
+
+## Phase 8: Hyperpop & Retrovfx Aesthetic Presets (Completed)
+- [x] Neon cyber glow and scanline CSS effects
+- [x] Hyperpop preset themes and custom aesthetic styling

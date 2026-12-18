@@ -22,6 +22,7 @@
 - [x] Add rate limiting middleware in Axum backend
 - [x] Create audit log schema and logging middleware
 - [x] Build analytics metrics endpoint for server activity
+- [x] Add Hyperpop & Retrovfx aesthetic presets (neon cyber glow, scanline effects)
 
 ## Phase 7: Next-Gen AI Bot Integration & Semantic Search
 - [ ] AI Assistant bot integration plugin in Axum backend
