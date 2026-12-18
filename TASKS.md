@@ -20,3 +20,4 @@
 - [x] Design WebRTC signaling protocol schema for voice/video channels
 - [x] Configure Redis Pub/Sub adapter for multi-instance WebSocket scaling
 - [x] Implement GitHub Actions CI pipeline for automated build & test execution
+- [x] Implement real-time WebSocket typing indicators broadcast

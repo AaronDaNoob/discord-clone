@@ -59,35 +59,50 @@ async fn handle_socket(socket: WebSocket, state: AppState, channel_id: Uuid, use
         }
     });
 
-    // Task to receive messages from WebSocket client (if needed for client-to-server WS messages)
+    // Task to receive messages from WebSocket client
     let state_clone = state.clone();
     let mut recv_task = tokio::spawn(async move {
         while let Some(Ok(msg)) = receiver.next().await {
             if let WsMessage::Text(text) = msg {
-                // Parse client chat message
                 #[derive(Deserialize)]
                 struct ClientMsg {
-                    content: String,
+                    #[serde(rename = "type")]
+                    event_type: Option<String>,
+                    content: Option<String>,
                     attachments: Option<serde_json::Value>,
                 }
 
                 if let Ok(payload) = serde_json::from_str::<ClientMsg>(&text) {
-                    let message_id = Uuid::new_v4();
-                    if let Ok(db_msg) = sqlx::query_as::<_, crate::models::Message>(
-                        r#"
-                        INSERT INTO messages (id, channel_id, user_id, content, attachments)
-                        VALUES ($1, $2, $3, $4, $5)
-                        RETURNING id, channel_id, user_id, content, attachments, created_at, updated_at
-                        "#,
-                    )
-                    .bind(message_id)
-                    .bind(channel_id)
-                    .bind(user_id)
-                    .bind(&payload.content)
-                    .bind(&payload.attachments)
-                    .fetch_one(&state_clone.db)
-                    .await {
-                        let _ = tx.send(db_msg);
+                    if payload.event_type.as_deref() == Some("typing") {
+                        // Broadcast typing event
+                        let typing_msg = crate::models::Message {
+                            id: Uuid::new_v4(),
+                            channel_id,
+                            user_id,
+                            content: "__TYPING__".to_string(),
+                            attachments: None,
+                            created_at: chrono::Utc::now(),
+                            updated_at: chrono::Utc::now(),
+                        };
+                        let _ = tx.send(typing_msg);
+                    } else if let Some(content) = payload.content {
+                        let message_id = Uuid::new_v4();
+                        if let Ok(db_msg) = sqlx::query_as::<_, crate::models::Message>(
+                            r#"
+                            INSERT INTO messages (id, channel_id, user_id, content, attachments)
+                            VALUES ($1, $2, $3, $4, $5)
+                            RETURNING id, channel_id, user_id, content, attachments, created_at, updated_at
+                            "#,
+                        )
+                        .bind(message_id)
+                        .bind(channel_id)
+                        .bind(user_id)
+                        .bind(&content)
+                        .bind(&payload.attachments)
+                        .fetch_one(&state_clone.db)
+                        .await {
+                            let _ = tx.send(db_msg);
+                        }
                     }
                 }
             } else if let WsMessage::Close(_) = msg {
