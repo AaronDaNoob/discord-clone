@@ -6,7 +6,7 @@ Full-stack Discord clone built with Next.js (App Router), TypeScript, Tailwind C
 - **Project Setup**: Next.js App Router, TypeScript, Tailwind CSS.
 - **Database Schema**: Prisma ORM models for Users, Servers, ServerMembers, Channels, and Messages.
 - **Authentication**: JWT-based secure auth with password hashing (bcrypt) and session cookies.
-- **User Profiles & Presence**: Real-time presence indicators (Online, Idle, DND, Offline) and custom status support.
+- **User Profiles & Presence**: Real-time presence indicators (Online, Idle, DND, Offline), custom status support, and interactive UserPopover profile cards.
 - **Responsive 4-Column App Shell**: Servers sidebar, Channels sidebar, Main chat area, and Member/Info sidebar with mobile/tablet drawers.
 - **Phase 2 - Advanced Server & Chat Features**:
   - Server invite codes & joining via invite links.
