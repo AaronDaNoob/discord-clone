@@ -48,6 +48,19 @@ export function ChatArea({
     setInput('')
   }
 
+  const renderFormattedContent = (content: string) => {
+    const parts = content.split(/(\*\*.*?\*\*|`.*?`)/g)
+    return parts.map((part, i) => {
+      if (part.startsWith('**') && part.endsWith('**')) {
+        return <strong key={i} className="font-bold text-white">{part.slice(2, -2)}</strong>
+      }
+      if (part.startsWith('`') && part.endsWith('`')) {
+        return <code key={i} className="bg-[#2b2d31] px-1 py-0.5 rounded text-xs font-mono text-[#f0b232]">{part.slice(1, -1)}</code>
+      }
+      return part
+    })
+  }
+
   return (
     <div className="flex-1 flex flex-col h-full bg-[#313338] min-w-0">
       <div className="h-12 border-b border-[#1f2023] px-4 flex items-center justify-between shrink-0 shadow-sm">
@@ -82,7 +95,7 @@ export function ChatArea({
                   {new Date(msg.createdAt).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
                 </span>
               </div>
-              <p className="text-[#dbdee1] text-sm mt-0.5 break-words">{msg.content}</p>
+              <p className="text-[#dbdee1] text-sm mt-0.5 break-words">{renderFormattedContent(msg.content)}</p>
             </div>
           </div>
         ))}
