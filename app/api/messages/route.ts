@@ -48,3 +48,25 @@ export async function POST(req: Request) {
     return NextResponse.json({ error: 'Internal server error' }, { status: 500 })
   }
 }
+
+export async function DELETE(req: Request) {
+  try {
+    const session = await getSessionUser()
+    if (!session) return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
+
+    const { searchParams } = new URL(req.url)
+    const messageId = searchParams.get('messageId')
+    if (!messageId) return NextResponse.json({ error: 'Missing messageId' }, { status: 400 })
+
+    const message = await db.message.findUnique({ where: { id: messageId } })
+    if (!message || message.userId !== session.userId) {
+      return NextResponse.json({ error: 'Forbidden' }, { status: 403 })
+    }
+
+    await db.message.delete({ where: { id: messageId } })
+    return NextResponse.json({ success: true })
+  } catch (error) {
+    console.error(error)
+    return NextResponse.json({ error: 'Internal server error' }, { status: 500 })
+  }
+}

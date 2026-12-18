@@ -1,18 +1,18 @@
-# Discord Clone - Phase 1
+# Discord Clone - Phase 1 & Phase 2
 
 Full-stack Discord clone built with Next.js (App Router), TypeScript, Tailwind CSS, and Prisma (SQLite).
 
-## Features Implemented in Phase 1
+## Features Implemented
 - **Project Setup**: Next.js App Router, TypeScript, Tailwind CSS.
 - **Database Schema**: Prisma ORM models for Users, Servers, ServerMembers, Channels, and Messages.
 - **Authentication**: JWT-based secure auth with password hashing (bcrypt) and session cookies.
 - **User Profiles & Presence**: Real-time presence indicators (Online, Idle, DND, Offline) and custom status support.
-- **Responsive 4-Column App Shell**:
-  1. Servers Sidebar (Servers navigation & add server)
-  2. Channels Sidebar (Server header, text/voice channels list, user profile footer with presence switcher)
-  3. Main Chat Area (Channel header, message history, message input)
-  4. Member/Info Sidebar (Member list grouped by roles and presence statuses)
-  - Responsive mobile/tablet drawers and toggles.
+- **Responsive 4-Column App Shell**: Servers sidebar, Channels sidebar, Main chat area, and Member/Info sidebar with mobile/tablet drawers.
+- **Phase 2 - Advanced Server & Chat Features**:
+  - Server invite codes & joining via invite links.
+  - Role management (Administrator / Member permissions).
+  - Rich text chat with message history, file attachments support, editing, and deletion.
+  - Voice channel categories and connected participant state simulation.
 
 ## Getting Started
 1. Install dependencies:
