@@ -14,8 +14,9 @@
 - [x] Docker Compose setup for PostgreSQL and backend service
 - [x] Performance optimizations & Prisma connection pooling tuning
 - [x] Documentation updates (README.md & ROADMAP.md)
+- [x] End-to-end encrypted voice & video calling integration (WebRTC signaling server)
 
 ## Phase 4: Enterprise Scaling & Next-Gen Objectives
-- [ ] Design WebRTC signaling protocol schema for voice/video channels
+- [x] Design WebRTC signaling protocol schema for voice/video channels
 - [ ] Configure Redis Pub/Sub adapter for multi-instance WebSocket scaling
 - [ ] Implement GitHub Actions CI pipeline for automated build & test execution
