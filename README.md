@@ -27,3 +27,7 @@ Full-stack Discord clone built with Next.js (App Router), TypeScript, Tailwind C
    ```bash
    npm run dev
    ```
+4. Run with Docker Compose:
+   ```bash
+   docker-compose up --build
+   ```
