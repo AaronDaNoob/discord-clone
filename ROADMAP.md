@@ -24,3 +24,7 @@
 - [x] Distributed Redis caching layer for WebSocket message broadcasting
 - [x] Automated CI/CD GitHub Actions workflow for testing and container publishing
 - [x] Real-time WebSocket typing indicators broadcast
+
+## Phase 5: Advanced Real-Time Analytics & Security Hardening (In Progress)
+- [ ] Real-time active member presence heartbeat tracking
+- [ ] Rate limiting middleware for API routes and WebSocket connections

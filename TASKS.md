@@ -15,9 +15,10 @@
 - [x] Performance optimizations & Prisma connection pooling tuning
 - [x] Documentation updates (README.md & ROADMAP.md)
 - [x] End-to-end encrypted voice & video calling integration (WebRTC signaling server)
+- [x] Distributed Redis caching layer for WebSocket message broadcasting
+- [x] Automated CI/CD GitHub Actions workflow for testing and container publishing
+- [x] Real-time WebSocket typing indicators broadcast
 
-## Phase 4: Enterprise Scaling & Next-Gen Objectives
-- [x] Design WebRTC signaling protocol schema for voice/video channels
-- [x] Configure Redis Pub/Sub adapter for multi-instance WebSocket scaling
-- [x] Implement GitHub Actions CI pipeline for automated build & test execution
-- [x] Implement real-time WebSocket typing indicators broadcast
+## Phase 5: Advanced Real-Time Analytics & Security Objectives
+- [ ] Implement presence heartbeat tracking endpoint
+- [ ] Add rate limiting middleware in Axum backend
