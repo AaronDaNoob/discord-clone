@@ -12,7 +12,11 @@ Full-stack Discord clone built with Next.js (App Router), TypeScript, Tailwind C
   - Server invite codes & joining via invite links.
    - Role management (Administrator / Member permissions) and direct messaging API routes.
   - Rich text chat with message history, file attachments support, editing, and deletion.
-  - Voice channel categories and connected participant state simulation.
+   - Voice channel categories and connected participant state simulation.
+- **Phase 3 - Scaling, Polish & Deployment**:
+   - Comprehensive unit test suite for auth hashing & JWT generation in Rust.
+   - Docker Compose containerization for PostgreSQL & backend services.
+   - Connection pooling optimizations.
 
 ## Getting Started
 1. Install dependencies:

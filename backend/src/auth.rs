@@ -112,3 +112,25 @@ impl IntoResponse for AuthError {
         (status, Json(serde_json::json!({ "error": message }))).into_response()
     }
 }
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn test_password_hashing_and_verification() {
+        let password = "secure_password_123";
+        let hashed = hash_password(password).unwrap();
+        assert!(verify_password(password, &hashed));
+        assert!(!verify_password("wrong_password", &hashed));
+    }
+
+    #[test]
+    fn test_jwt_creation() {
+        let user_id = Uuid::new_v4();
+        let username = "testuser";
+        let secret = "testsecret";
+        let token = create_jwt(user_id, username, secret).unwrap();
+        assert!(!token.is_empty());
+    }
+}
