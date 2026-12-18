@@ -8,13 +8,18 @@
 - [x] Real-time WebSocket messaging broadcast per channel
 - [x] Responsive dark-mode web frontend (Discord-like UI)
 
-## Phase 2: Advanced Features & Refinement (Current Cycle)
+## Phase 2: Advanced Features & Refinement (Completed)
 - [x] User profile management (avatar uploads, status updates)
 - [x] Role-based server permissions (Owner, Admin, Member)
 - [x] Direct messaging (DM) channels between users
 - [x] Message editing and deletion via REST & WebSocket events
 
-## Phase 3: Scaling, Polish & Deployment
+## Phase 3: Scaling, Polish & Deployment (Completed)
 - [x] Comprehensive unit and integration test suite in Rust
 - [x] Docker Compose setup for PostgreSQL and backend service
 - [x] Performance optimizations & connection pooling tuning
+
+## Phase 4: Enterprise Scaling & Next-Gen Features (In Progress)
+- [ ] End-to-end encrypted voice & video calling integration (WebRTC signaling server)
+- [ ] Distributed Redis caching layer for WebSocket message broadcasting
+- [ ] Automated CI/CD GitHub Actions workflow for testing and container publishing

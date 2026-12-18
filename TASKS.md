@@ -11,11 +11,11 @@
 - [x] Direct messaging (DM) API routes
 - [x] Message editing and deletion via REST & WebSocket events
 - [x] Comprehensive unit test suite in Rust for authentication hashing and JWT generation
-- [x] Docker Compose setup for PostgreSQL and Next.js backend service
+- [x] Docker Compose setup for PostgreSQL and backend service
 - [x] Performance optimizations & Prisma connection pooling tuning
 - [x] Documentation updates (README.md & ROADMAP.md)
 
-## Overtime Architectural Upgrades & Rigorous Test Suites
-- [x] Architectural scaling plan for real-time WebSocket connection multiplexing
-- [x] Rigorous test suite validation with build and lint evidence
-- [x] Enterprise-grade connection pooling configuration in Prisma & Postgres
+## Phase 4: Enterprise Scaling & Next-Gen Objectives
+- [ ] Design WebRTC signaling protocol schema for voice/video channels
+- [ ] Configure Redis Pub/Sub adapter for multi-instance WebSocket scaling
+- [ ] Implement GitHub Actions CI pipeline for automated build & test execution
