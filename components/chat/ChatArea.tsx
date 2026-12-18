@@ -35,7 +35,12 @@ export function ChatArea({
   onToggleChannels
 }: ChatAreaProps) {
   const [input, setInput] = useState('')
+  const [pinnedIds, setPinnedIds] = useState<string[]>([])
   const messagesEndRef = useRef<HTMLDivElement>(null)
+
+  const togglePin = (id: string) => {
+    setPinnedIds(prev => prev.includes(id) ? prev.filter(i => i !== id) : [...prev, id])
+  }
 
   useEffect(() => {
     messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' })
@@ -79,26 +84,39 @@ export function ChatArea({
       </div>
 
       <div className="flex-1 overflow-y-auto px-4 py-6 space-y-4 no-scrollbar">
-        {messages.map((msg) => (
-          <div key={msg.id} className="flex items-start space-x-4 group">
-            <div className="w-10 h-10 rounded-full bg-[#5865f2] flex items-center justify-center text-white font-semibold shrink-0">
-              {msg.user.avatarUrl ? (
-                <img src={msg.user.avatarUrl} alt="" className="w-full h-full rounded-full object-cover" />
-              ) : (
-                msg.user.username.substring(0, 1).toUpperCase()
-              )}
-            </div>
-            <div className="flex flex-col min-w-0">
-              <div className="flex items-baseline space-x-2">
-                <span className="font-semibold text-white text-sm">{msg.user.username}</span>
-                <span className="text-[#949ba4] text-xs">
-                  {new Date(msg.createdAt).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
-                </span>
+        {messages.map((msg) => {
+          const isPinned = pinnedIds.includes(msg.id)
+          return (
+            <div key={msg.id} className="flex items-start space-x-4 group relative pr-12">
+              <div className="w-10 h-10 rounded-full bg-[#5865f2] flex items-center justify-center text-white font-semibold shrink-0">
+                {msg.user.avatarUrl ? (
+                  <img src={msg.user.avatarUrl} alt="" className="w-full h-full rounded-full object-cover" />
+                ) : (
+                  msg.user.username.substring(0, 1).toUpperCase()
+                )}
               </div>
-              <p className="text-[#dbdee1] text-sm mt-0.5 break-words">{renderFormattedContent(msg.content)}</p>
+              <div className="flex flex-col min-w-0">
+                <div className="flex items-baseline space-x-2">
+                  <span className="font-semibold text-white text-sm">{msg.user.username}</span>
+                  <span className="text-[#949ba4] text-xs">
+                    {new Date(msg.createdAt).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
+                  </span>
+                  {isPinned && <span className="text-xs text-[#f0b232] bg-[#f0b232]/10 px-1.5 py-0.5 rounded">Pinned</span>}
+                </div>
+                <p className="text-[#dbdee1] text-sm mt-0.5 break-words">{renderFormattedContent(msg.content)}</p>
+              </div>
+              <div className="absolute right-2 top-0 hidden group-hover:flex items-center space-x-1 bg-[#313338] border border-[#2b2d31] rounded px-1 shadow">
+                <button
+                  onClick={() => togglePin(msg.id)}
+                  className="text-[#b5bac1] hover:text-white p-1 text-xs"
+                  title={isPinned ? "Unpin message" : "Pin message"}
+                >
+                  {isPinned ? "Unpin" : "Pin"}
+                </button>
+              </div>
             </div>
-          </div>
-        ))}
+          )
+        })}
         <div ref={messagesEndRef} />
       </div>
 
