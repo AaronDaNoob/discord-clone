@@ -45,6 +45,9 @@ export function ChannelsSidebar({
   const [isMuted, setIsMuted] = useState(false)
   const [isDeafened, setIsDeafened] = useState(false)
 
+  const [collapsedText, setCollapsedText] = useState(false)
+  const [collapsedVoice, setCollapsedVoice] = useState(false)
+
   const textChannels = channels.filter(c => c.type === 'TEXT')
   const voiceChannels = channels.filter(c => c.type === 'VOICE')
 
@@ -67,52 +70,70 @@ export function ChannelsSidebar({
       <div className="flex-1 overflow-y-auto px-2 py-3 space-y-4 no-scrollbar">
         {server && (
           <div>
-            <div className="flex items-center justify-between px-2 mb-1 text-xs font-bold text-[#949ba4] uppercase tracking-wider">
-              <span>Text Channels</span>
-              <button onClick={onOpenCreateChannel} className="hover:text-white">
+            <div 
+              onClick={() => setCollapsedText(!collapsedText)}
+              className="flex items-center justify-between px-2 mb-1 text-xs font-bold text-[#949ba4] uppercase tracking-wider cursor-pointer hover:text-white"
+            >
+              <span className="flex items-center gap-1">
+                <ChevronDown className={`w-3 h-3 transition-transform ${collapsedText ? '-rotate-90' : ''}`} />
+                Text Channels
+              </span>
+              <button onClick={(e) => { e.stopPropagation(); onOpenCreateChannel(); }} className="hover:text-white">
                 <Plus className="w-4 h-4" />
               </button>
             </div>
-            <div className="space-y-[2px]">
-              {textChannels.map(channel => {
-                const isActive = activeChannelId === channel.id
-                return (
-                  <button
-                    key={channel.id}
-                    onClick={() => onSelectChannel(channel.id)}
-                    className={`w-full flex items-center px-2 py-[6px] rounded text-[#949ba4] hover:bg-[#35373c] hover:text-[#dbdee1] group ${
-                      isActive ? 'bg-[#404249] text-white font-medium' : ''
-                    }`}
-                  >
-                    <Hash className="w-5 h-5 mr-1.5 text-[#80848e]" />
-                    <span className="truncate text-sm">{channel.name}</span>
-                  </button>
-                )
-              })}
-            </div>
+            {!collapsedText && (
+              <div className="space-y-[2px]">
+                {textChannels.map(channel => {
+                  const isActive = activeChannelId === channel.id
+                  return (
+                    <button
+                      key={channel.id}
+                      onClick={() => onSelectChannel(channel.id)}
+                      className={`w-full flex items-center justify-between px-2 py-[6px] rounded text-[#949ba4] hover:bg-[#35373c] hover:text-[#dbdee1] group ${
+                        isActive ? 'bg-[#404249] text-white font-medium' : ''
+                      }`}
+                    >
+                      <div className="flex items-center truncate">
+                        <Hash className="w-5 h-5 mr-1.5 text-[#80848e]" />
+                        <span className="truncate text-sm">{channel.name}</span>
+                      </div>
+                    </button>
+                  )
+                })}
+              </div>
+            )}
           </div>
         )}
 
         {server && (
           <div>
-            <div className="flex items-center justify-between px-2 mb-1 text-xs font-bold text-[#949ba4] uppercase tracking-wider">
-              <span>Voice Channels</span>
-              <button onClick={onOpenCreateChannel} className="hover:text-white">
+            <div 
+              onClick={() => setCollapsedVoice(!collapsedVoice)}
+              className="flex items-center justify-between px-2 mb-1 text-xs font-bold text-[#949ba4] uppercase tracking-wider cursor-pointer hover:text-white"
+            >
+              <span className="flex items-center gap-1">
+                <ChevronDown className={`w-3 h-3 transition-transform ${collapsedVoice ? '-rotate-90' : ''}`} />
+                Voice Channels
+              </span>
+              <button onClick={(e) => { e.stopPropagation(); onOpenCreateChannel(); }} className="hover:text-white">
                 <Plus className="w-4 h-4" />
               </button>
             </div>
-            <div className="space-y-[2px]">
-              {voiceChannels.map(channel => (
-                <button
-                  key={channel.id}
-                  onClick={() => onSelectChannel(channel.id)}
-                  className="w-full flex items-center px-2 py-[6px] rounded text-[#949ba4] hover:bg-[#35373c] hover:text-[#dbdee1]"
-                >
-                  <Volume2 className="w-5 h-5 mr-1.5 text-[#80848e]" />
-                  <span className="truncate text-sm">{channel.name}</span>
-                </button>
-              ))}
-            </div>
+            {!collapsedVoice && (
+              <div className="space-y-[2px]">
+                {voiceChannels.map(channel => (
+                  <button
+                    key={channel.id}
+                    onClick={() => onSelectChannel(channel.id)}
+                    className="w-full flex items-center px-2 py-[6px] rounded text-[#949ba4] hover:bg-[#35373c] hover:text-[#dbdee1]"
+                  >
+                    <Volume2 className="w-5 h-5 mr-1.5 text-[#80848e]" />
+                    <span className="truncate text-sm">{channel.name}</span>
+                  </button>
+                ))}
+              </div>
+            )}
           </div>
         )}
       </div>
