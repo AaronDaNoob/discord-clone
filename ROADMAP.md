@@ -12,7 +12,7 @@
 - [x] User profile management (avatar uploads, status updates)
 - [ ] Role-based server permissions (Owner, Admin, Member)
 - [ ] Direct messaging (DM) channels between users
-- [ ] Message editing and deletion via REST & WebSocket events
+- [x] Message editing and deletion via REST & WebSocket events
 
 ## Phase 3: Scaling, Polish & Deployment
 - [ ] Comprehensive unit and integration test suite in Rust

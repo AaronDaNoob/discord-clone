@@ -49,6 +49,32 @@ export async function POST(req: Request) {
   }
 }
 
+export async function PATCH(req: Request) {
+  try {
+    const session = await getSessionUser()
+    if (!session) return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
+
+    const { messageId, content } = await req.json()
+    if (!messageId || !content) return NextResponse.json({ error: 'Missing fields' }, { status: 400 })
+
+    const message = await db.message.findUnique({ where: { id: messageId } })
+    if (!message || message.userId !== session.userId) {
+      return NextResponse.json({ error: 'Forbidden' }, { status: 403 })
+    }
+
+    const updatedMessage = await db.message.update({
+      where: { id: messageId },
+      data: { content },
+      include: { user: true }
+    })
+
+    return NextResponse.json({ message: updatedMessage })
+  } catch (error) {
+    console.error(error)
+    return NextResponse.json({ error: 'Internal server error' }, { status: 500 })
+  }
+}
+
 export async function DELETE(req: Request) {
   try {
     const session = await getSessionUser()
