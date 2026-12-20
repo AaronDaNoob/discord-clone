@@ -1,37 +1,39 @@
-# Discord Clone - Phase 1, Phase 2 & Phase 3 (Complete)
+# Discord Clone
 
-Full-stack Discord clone built with Next.js (App Router), TypeScript, Tailwind CSS, and Prisma (SQLite).
+A production-grade, responsive, real-time chat web application modeled after Discord, built with Next.js App Router, TypeScript, Tailwind CSS, and Socket.io.
 
-## Features Implemented
-- **Project Setup**: Next.js App Router, TypeScript, Tailwind CSS.
-- **Database Schema**: Prisma ORM models for Users, Servers, ServerMembers, Channels, and Messages.
-- **Authentication**: JWT-based secure auth with password hashing (bcrypt) and session cookies.
-- **User Profiles & Presence**: Real-time presence indicators (Online, Idle, DND, Offline), custom status support, and interactive UserPopover profile cards.
-- **Responsive 4-Column App Shell**: Servers sidebar, Channels sidebar, Main chat area, and Member/Info sidebar with mobile/tablet drawers.
-- **Phase 2 - Advanced Server & Chat Features**:
-  - Server invite codes & joining via invite links.
-   - Role management (Administrator / Member permissions) and direct messaging API routes.
-  - Rich text chat with message history, file attachments support, editing, and deletion.
-   - Voice channel categories with interactive collapse/expand, connected participant state simulation, and VoiceChannel WebRTC grid component.
-- **Phase 3 - Scaling, Polish & Deployment**:
-   - Comprehensive unit test suite for auth hashing & JWT generation in Rust.
-   - Docker Compose containerization for PostgreSQL & backend services.
-   - Connection pooling optimizations.
+## Key Features
+
+- **Responsive 4-Column Layout**: Desktop split-pane view featuring Server Rail, Secondary Channel/DM Sidebar, Main Chat Area, and collapsible Member List.
+- **Servers & Channels**: Create and manage servers, collapsible text and voice channel categories, and invite links.
+- **Direct Messaging & Friends**: Dedicated DM list view alongside server guilds with unread badges, conversation threading, presence status, and search/filter.
+- **Interactive Real-Time Chat**: Instant messaging, Markdown formatting, and an interactive emoji reaction picker popup with toggleable counts.
+- **Voice & Video Simulation**: Voice channel connection state with simulated audio waves and participant grids.
+- **Advanced Navigation**: Quick switcher modal (`Ctrl + K`) and user profile popovers.
+
+## Tech Stack
+
+- **Frontend**: Next.js 15 (App Router), React 19, Tailwind CSS, Lucide React Icons, TypeScript.
+- **Backend & Real-Time**: Node.js, Express, Socket.io.
+- **State & Architecture**: Component-driven state management with strict type safety.
 
 ## Getting Started
-1. Install dependencies:
-   ```bash
-   npm install
-   ```
-2. Set up database:
-   ```bash
-   npx prisma db push
-   ```
-3. Run development server:
-   ```bash
-   npm run dev
-   ```
-4. Run with Docker Compose:
-   ```bash
-   docker-compose up --build
-   ```
+
+```bash
+# Clone the repository
+git clone https://github.com/AaronDaNoob/discord-clone.git
+cd discord-clone
+
+# Install dependencies
+npm install
+
+# Run development server
+npm run dev
+```
+
+## Production Build & Verification
+
+```bash
+# Typecheck and production build
+npm run build
+```
